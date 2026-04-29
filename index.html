@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Math Quiz Kids</title>
+    <meta name="description" content="Basic math quiz for elementary school">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#FF6B6B">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Setup Screen -->
+        <div id="setup-screen" class="screen active">
+            <h1>Math Quiz Kids 📚</h1>
+            
+            <div class="card">
+                <label for="mode-select">Choose Game:</label>
+                <select id="mode-select">
+                    <option value="addsub">➕➖ Plus & Minus</option>
+                    <option value="mult">✖️ Times Tables</option>
+                </select>
+
+                <label for="user-minutes">Minutes to play:</label>
+                <div class="time-selector">
+                    <button id="minus-time" class="icon-btn" aria-label="Decrease time">➖</button>
+                    <input type="number" id="user-minutes" value="5" min="1" max="60" readonly>
+                    <button id="plus-time" class="icon-btn" aria-label="Increase time">➕</button>
+                </div>
+
+                <button id="start-btn" class="primary-btn pulse">Start Playing! 🚀</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <div id="timer-display" class="badge timer-badge">00:00</div>
+                <div id="score-display" class="badge score-badge">⭐ 0</div>
+            </div>
+
+            <div class="card game-card">
+                <div id="question-text" class="question">?</div>
+                <div class="answer-area">
+                    <input type="number" id="ans-input" placeholder="?" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <button id="submit-btn" class="primary-btn">Check! ✅</button>
+            </div>
+
+            <div id="feedback-area" class="feedback"></div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="end-screen" class="screen">
+            <h1>Time's Up! ⏰</h1>
+            <div class="card">
+                <h2>You got</h2>
+                <div id="final-score" class="final-score">0</div>
+                <h2>stars! ⭐</h2>
+                <button id="restart-btn" class="primary-btn bounce">Play Again 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered', reg))
+                    .catch(err => console.error('Service Worker error', err));
+            });
+        }
+    </script>
+</body>
+</html>

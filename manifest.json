@@ -1,0 +1,17 @@
+{
+  "name": "Math Quiz Kids",
+  "short_name": "Math Quiz Kids",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7FFF7",
+  "theme_color": "#FF6B6B",
+  "description": "Basic math quiz for elementary school",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

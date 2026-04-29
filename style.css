@@ -1,0 +1,266 @@
+:root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --bg-color: #F7FFF7;
+    --text-main: #2F3640;
+    --text-light: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --shadow: 0 10px 20px rgba(0,0,0,0.1);
+    --border-radius: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#4ECDC4 2px, transparent 2px);
+    background-size: 40px 40px;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+h1, h2 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--primary);
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 3rem;
+}
+
+#app {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    border: 6px solid var(--secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.game-card {
+    border-color: var(--primary);
+}
+
+label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+select, input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    border-radius: 16px;
+    border: 3px solid #E0E0E0;
+    font-size: 1.2rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: var(--text-main);
+    background: #F8F9FA;
+    outline: none;
+    transition: all 0.3s;
+}
+
+select:focus, input[type="number"]:focus {
+    border-color: var(--secondary);
+    background: #FFFFFF;
+}
+
+.time-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.time-selector input {
+    text-align: center;
+    width: 100px;
+    font-size: 1.5rem;
+}
+
+.icon-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0px #F4D03F;
+    transition: transform 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0px 0px #F4D03F;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: var(--text-light);
+    border: none;
+    border-radius: 20px;
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    font-family: 'Fredoka One', cursive;
+    cursor: pointer;
+    box-shadow: 0 6px 0px #E63946;
+    transition: all 0.1s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.primary-btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0px #E63946;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.badge {
+    background: var(--card-bg);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 4px solid var(--text-main);
+}
+
+.timer-badge {
+    color: var(--primary);
+}
+
+.score-badge {
+    color: #F4D03F;
+}
+
+.question {
+    font-family: 'Fredoka One', cursive;
+    font-size: 4rem;
+    text-align: center;
+    color: var(--text-main);
+    margin: 20px 0;
+}
+
+.answer-area {
+    display: flex;
+    justify-content: center;
+}
+
+#ans-input {
+    width: 80%;
+    font-size: 3rem;
+    text-align: center;
+    border-radius: 20px;
+    border-width: 4px;
+}
+
+.feedback {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 20px;
+    min-height: 40px;
+    padding: 15px;
+    border-radius: 16px;
+    width: 100%;
+    background: white;
+    box-shadow: var(--shadow);
+    display: none;
+}
+
+.feedback.show {
+    display: block;
+    animation: bounceIn 0.5s;
+}
+
+.feedback.correct {
+    color: #2ECC71;
+    border: 4px solid #2ECC71;
+}
+
+.feedback.incorrect {
+    color: #E74C3C;
+    border: 4px solid #E74C3C;
+}
+
+.final-score {
+    font-family: 'Fredoka One', cursive;
+    font-size: 6rem;
+    color: #F4D03F;
+    text-align: center;
+    text-shadow: 2px 2px 0 #333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    h1 { font-size: 2.5rem; }
+    .question { font-size: 3rem; }
+    .badge { font-size: 1.2rem; padding: 8px 15px; }
+    .primary-btn { font-size: 1.2rem; }
+    #ans-input { font-size: 2.5rem; }
+}
